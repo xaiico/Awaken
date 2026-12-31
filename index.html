@@ -213,10 +213,14 @@ const days = [
       ["Squats", "2 × 12"],
       ["Glute bridges", "2 × 12"],
       ["Calf raises", "2 × 12"],
-      ["Reverse lunges", "2 × 8 / leg"]
+      ["Supported split squats", "2 × 8 / leg"]
     ]
   },
-  { name: "Wednesday", type: "REST", exercises: [] },
+  {
+    name: "Wednesday",
+    type: "REST",
+    exercises: []
+  },
   {
     name: "Thursday",
     type: "ARMS",
@@ -237,8 +241,16 @@ const days = [
       ["Bird dogs", "2 × 8 / side"]
     ]
   },
-  { name: "Saturday", type: "REST", exercises: [] },
-  { name: "Sunday", type: "REST", exercises: [] }
+  {
+    name: "Saturday",
+    type: "REST",
+    exercises: []
+  },
+  {
+    name: "Sunday",
+    type: "REST",
+    exercises: []
+  }
 ];
 
 let completed = JSON.parse(
@@ -261,6 +273,7 @@ function render() {
     } else {
       day.exercises.forEach((exercise, i) => {
         const key = `${index}-${i}`;
+
         html += `
           <div class="exercise">
             <label>
@@ -284,10 +297,12 @@ function render() {
 
 function toggle(key, checked) {
   completed[key] = checked;
+
   localStorage.setItem(
     "workoutProgress",
     JSON.stringify(completed)
   );
+
   updateProgress();
 }
 
@@ -314,5 +329,6 @@ function resetWeek() {
 
 render();
 </script>
+
 </body>
 </html>
